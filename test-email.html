@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Notification Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #f1f5f9;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .info-box h3 {
+            color: #1e40af;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.success {
+            background: #dcfce7;
+            border-left: 4px solid #16a34a;
+            color: #166534;
+        }
+
+        .result.error {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+
+        .result.info {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            color: #1e40af;
+        }
+
+        .result h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .result p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .config-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.connected {
+            background: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+
+        .status-indicator.disconnected {
+            background: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f4f6;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Email Notification Test</h1>
+        <p class="subtitle">Test your Gmail SMTP configuration</p>
+
+        <div class="info-box">
+            <h3>⚠️ Before Testing</h3>
+            <p>
+                Make sure you've configured the <strong>.env</strong> file with your Gmail credentials.
+                You must use an <strong>App Password</strong>, not your regular Gmail password.
+                See <strong>GMAIL-SETUP-GUIDE.md</strong> for detailed instructions.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="recipientEmail">Recipient Email Address</label>
+            <input 
+                type="email" 
+                id="recipientEmail" 
+                placeholder="your-email@example.com"
+                required
+            >
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn-secondary" onclick="verifyConfig()">
+                Verify Configuration
+            </button>
+            <button type="button" class="btn-primary" onclick="sendTestEmail()">
+                Send Test Email
+            </button>
+        </div>
+
+        <div id="configStatus" class="config-status" style="display: none;">
+            <div class="status-indicator"></div>
+            <span id="statusText">Checking configuration...</span>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Check configuration on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            verifyConfig();
+        });
+
+        async function verifyConfig() {
+            const statusDiv = document.getElementById('configStatus');
+            const statusIndicator = statusDiv.querySelector('.status-indicator');
+            const statusText = document.getElementById('statusText');
+            const resultDiv = document.getElementById('result');
+
+            statusDiv.style.display = 'flex';
+            statusText.innerHTML = '<span class="loading"></span> Verifying email configuration...';
+            statusIndicator.className = 'status-indicator';
+            resultDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/email-config/verify');
+                const data = await response.json();
+
+                if (data.success && data.configured) {
+                    statusIndicator.className = 'status-indicator connected';
+                    statusText.textContent = '✓ Email configuration is valid and ready';
+                    
+                    showResult('success', 'Configuration Valid', 
+                        `SMTP Host: ${data.config.host}<br>` +
+                        `SMTP Port: ${data.config.port}<br>` +
+                        `SMTP User: ${data.config.user}<br>` +
+                        `Password: ${data.config.passwordSet ? 'Configured ✓' : 'Not Set ✗'}`
+                    );
+                } else {
+                    statusIndicator.className = 'status-indicator disconnected';
+                    statusText.textContent = '✗ Email configuration is not valid';
+                    
+                    showResult('error', 'Configuration Error', 
+                        'Email service is not properly configured. Please check your .env file and ensure you have:<br>' +
+                        '1. Set SMTP_USER to your Gmail address<br>' +
+                        '2. Set SMTP_PASSWORD to your Gmail App Password<br>' +
+                        '3. Restarted the server after making changes<br><br>' +
+                        'See GMAIL-SETUP-GUIDE.md for detailed instructions.'
+                    );
+                }
+            } catch (error) {
+                statusIndicator.className = 'status-indicator disconnected';
+                statusText.textContent = '✗ Failed to verify configuration';
+                
+                showResult('error', 'Verification Failed', 
+                    `Error: ${error.message}<br><br>` +
+                    'Make sure the server is running and try again.'
+                );
+            }
+        }
+
+        async function sendTestEmail() {
+            const emailInput = document.getElementById('recipientEmail');
+            const email = emailInput.value.trim();
+            const resultDiv = document.getElementById('result');
+            const sendButton = event.target;
+
+            if (!email) {
+                showResult('error', 'Validation Error', 'Please enter a recipient email address.');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showResult('error', 'Validation Error', 'Please enter a valid email address.');
+                return;
+            }
+
+            // Disable button and show loading
+            sendButton.disabled = true;
+            sendButton.innerHTML = '<span class="loading"></span> Sending...';
+            resultDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/test-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        recipientEmail: email
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showResult('success', 'Email Sent Successfully! 🎉', 
+                        `A test email has been sent to <strong>${email}</strong>.<br><br>` +
+                        'Please check your inbox (and spam folder) for the test notification.<br>' +
+                        `Message ID: ${data.result.messageId || 'N/A'}`
+                    );
+                } else {
+                    showResult('error', 'Failed to Send Email', 
+                        `Error: ${data.error}<br><br>` +
+                        (data.details ? `Details: ${data.details}<br><br>` : '') +
+                        'Common issues:<br>' +
+                        '• Using regular password instead of App Password<br>' +
+                        '• App Password has spaces in it<br>' +
+                        '• 2-Factor Authentication not enabled<br>' +
+                        '• Incorrect SMTP settings<br><br>' +
+                        'See GMAIL-SETUP-GUIDE.md for troubleshooting steps.'
+                    );
+                }
+            } catch (error) {
+                showResult('error', 'Request Failed', 
+                    `Error: ${error.message}<br><br>` +
+                    'Make sure the server is running and try again.'
+                );
+            } finally {
+                // Re-enable button
+                sendButton.disabled = false;
+                sendButton.textContent = 'Send Test Email';
+            }
+        }
+
+        function showResult(type, title, message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = `result ${type}`;
+            resultDiv.innerHTML = `<h4>${title}</h4><p>${message}</p>`;
+            resultDiv.style.display = 'block';
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Allow Enter key to send email
+        document.getElementById('recipientEmail').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendTestEmail();
+            }
+        });
+    </script>
+</body>
+</html>

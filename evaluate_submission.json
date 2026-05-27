@@ -1,0 +1,225 @@
+{
+  "evaluation": {
+    "submissionId": "sub_2026_05_23_001",
+    "contextId": "ctx_df202d5c5d0d",
+    "evaluationTimestamp": "2026-05-23T07:07:00Z",
+    "initialState": "SubmissionUnassigned",
+    
+    "validationChecks": {
+      "brokerValidation": {
+        "status": "PASS",
+        "checks": [
+          {
+            "rule": "Broker must hold an active state appointment",
+            "result": "PASS",
+            "value": true,
+            "message": "Broker has active appointment"
+          },
+          {
+            "rule": "licenseNumber must be validated",
+            "result": "PASS",
+            "value": "CA-LIC-987654",
+            "message": "License number format valid"
+          },
+          {
+            "rule": "contactEmail must be well-formed",
+            "result": "PASS",
+            "value": "broker@acmeinsurance.com",
+            "message": "Email format valid"
+          }
+        ]
+      },
+      
+      "propertyValidation": {
+        "status": "PASS",
+        "checks": [
+          {
+            "rule": "totalInsurableValue must be positive non-zero",
+            "result": "PASS",
+            "value": 2500000.00,
+            "message": "TIV is positive: $2,500,000.00"
+          },
+          {
+            "rule": "constructionYear cannot be future date",
+            "result": "PASS",
+            "value": 1995,
+            "currentYear": 2026,
+            "message": "Construction year 1995 is valid"
+          },
+          {
+            "rule": "constructionYear must be between 1800 and current year",
+            "result": "PASS",
+            "value": 1995,
+            "message": "Year within acceptable range"
+          },
+          {
+            "rule": "Property physical geographic data must be validated",
+            "result": "PASS",
+            "address": "123 Main Street, Suite 400, San Francisco, CA 94102",
+            "message": "Complete address provided"
+          }
+        ]
+      },
+      
+      "submissionValidation": {
+        "status": "PASS",
+        "checks": [
+          {
+            "rule": "submissionId must be globally unique",
+            "result": "PASS",
+            "value": "sub_2026_05_23_001",
+            "message": "Unique submission ID"
+          },
+          {
+            "rule": "Submission must specify exactly one Broker",
+            "result": "PASS",
+            "message": "One broker referenced"
+          },
+          {
+            "rule": "Submission must specify exactly one InsuredProperty",
+            "result": "PASS",
+            "message": "One property referenced"
+          },
+          {
+            "rule": "effectiveDate must be after submissionDate",
+            "result": "PASS",
+            "submissionDate": "2026-05-23",
+            "effectiveDate": "2026-06-01",
+            "message": "Effective date is 9 days after submission"
+          },
+          {
+            "rule": "expirationDate must be after effectiveDate",
+            "result": "PASS",
+            "effectiveDate": "2026-06-01",
+            "expirationDate": "2027-06-01",
+            "message": "Policy term is 1 year"
+          }
+        ]
+      }
+    },
+    
+    "riskAssessment": {
+      "thresholdAnalysis": [
+        {
+          "threshold": "Total Insurable Value Capacity",
+          "limit": 5000000.00,
+          "actual": 2500000.00,
+          "utilization": "50%",
+          "status": "WITHIN_LIMITS",
+          "message": "TIV well within capacity limits"
+        },
+        {
+          "threshold": "Flood Zone Risk",
+          "zone": "X",
+          "riskLevel": "MINIMAL",
+          "status": "LOW_RISK",
+          "message": "Zone X is minimal flood risk area"
+        },
+        {
+          "threshold": "Building Age",
+          "age": 31,
+          "ageCategory": "MATURE",
+          "status": "ACCEPTABLE",
+          "message": "Building age acceptable for fire-resistive construction"
+        },
+        {
+          "threshold": "Construction Type",
+          "type": "fire-resistive",
+          "rating": "SUPERIOR",
+          "status": "PREFERRED",
+          "message": "Fire-resistive construction is preferred class"
+        },
+        {
+          "threshold": "NAICS Code Risk",
+          "code": "541511",
+          "industry": "Custom Computer Programming Services",
+          "riskClass": "LOW",
+          "status": "ACCEPTABLE",
+          "message": "Low-risk office/technology business"
+        }
+      ],
+      
+      "documentationReview": [
+        {
+          "document": "No Known Loss Letter",
+          "required": true,
+          "provided": true,
+          "status": "COMPLETE",
+          "message": "Loss history documentation provided"
+        },
+        {
+          "document": "Windstorm Mitigation Report",
+          "required": false,
+          "provided": false,
+          "status": "NOT_REQUIRED",
+          "message": "Not required for this location/construction type"
+        }
+      ],
+      
+      "riskFlags": []
+    },
+    
+    "triageDecision": {
+      "recommendedState": "SubmissionAutoApproved",
+      "confidence": "HIGH",
+      "reasoning": [
+        "All validation checks passed",
+        "No risk flags detected",
+        "TIV within capacity limits (50% utilization)",
+        "Low-risk flood zone (Zone X)",
+        "Superior construction type (fire-resistive)",
+        "Low-risk industry classification (NAICS 541511)",
+        "Complete documentation provided",
+        "Mature building with acceptable age",
+        "Active broker with valid credentials"
+      ],
+      "nextSteps": [
+        "Transition to SubmissionAutoApproved state",
+        "Emit SubmissionAutoApproved event",
+        "Generate policy quote",
+        "Notify broker of approval"
+      ],
+      "processingTime": "3.2 seconds",
+      "autoApprovalEligible": true
+    },
+    
+    "stateTransition": {
+      "from": "SubmissionUnassigned",
+      "to": "SubmissionAutoApproved",
+      "transitionValid": true,
+      "isTerminalState": true,
+      "timestamp": "2026-05-23T07:07:03Z"
+    },
+    
+    "eventsEmitted": [
+      {
+        "eventType": "SubmissionAutoApproved",
+        "timestamp": "2026-05-23T07:07:03Z",
+        "payload": {
+          "submissionId": "sub_2026_05_23_001",
+          "approvalType": "AUTOMATED",
+          "tiv": 2500000.00,
+          "effectiveDate": "2026-06-01"
+        }
+      }
+    ],
+    
+    "complianceChecks": {
+      "invariantsEnforced": true,
+      "preconditionsMet": true,
+      "postconditionsVerified": true,
+      "businessRulesCompliant": true
+    },
+    
+    "summary": {
+      "outcome": "AUTO_APPROVED",
+      "finalState": "SubmissionAutoApproved",
+      "totalValidationChecks": 13,
+      "checksPass": 13,
+      "checksFail": 0,
+      "riskFlagsCount": 0,
+      "processingComplete": true,
+      "requiresManualReview": false
+    }
+  }
+}

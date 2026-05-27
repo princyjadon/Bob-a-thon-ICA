@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_capacity_002",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 7500000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_002",
+    "brokerName": "Enterprise Insurance Group",
+    "licenseNumber": "TX-LIC-789012",
+    "agencyName": "Enterprise Insurance Agency",
+    "contactEmail": "broker@enterpriseinsurance.com",
+    "contactPhone": "+1-214-555-0200",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_002",
+    "businessName": "Large Manufacturing Corporation",
+    "streetAddress": "5000 Industrial Parkway",
+    "city": "Dallas",
+    "state": "TX",
+    "zipCode": "75201",
+    "constructionYear": 2010,
+    "totalInsurableValue": 7500000.00,
+    "floodZone": "X",
+    "naicsCode": "333000",
+    "hasNoKnownLossLetter": true,
+    "hasWindstormMitigationReport": true,
+    "constructionType": "fire-resistive"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}

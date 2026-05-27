@@ -1,0 +1,62 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Runtime data
+data/submissions/*.json
+data/referral-tasks/*.json
+data/index.json
+data/referral-tasks-index.json
+
+# Keep data directory structure but ignore content
+!data/.gitkeep
+!data/submissions/.gitkeep
+!data/referral-tasks/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Build outputs
+dist/
+build/
+*.min.js
+*.min.css
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Package manager locks (keep package-lock.json but ignore others)
+yarn.lock
+pnpm-lock.yaml
+
+# MCP request files (development artifacts)
+mcp_*.json
+requirements_ctx_*.json
+
+# Made with Bob

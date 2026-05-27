@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_2026_05_23_001",
+  "submissionDate": "2026-05-23T07:07:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 2500000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_12345",
+    "brokerName": "Acme Insurance Brokers",
+    "licenseNumber": "CA-LIC-987654",
+    "agencyName": "Acme Insurance Agency",
+    "contactEmail": "broker@acmeinsurance.com",
+    "contactPhone": "+1-555-0123",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_67890",
+    "businessName": "Tech Solutions Inc.",
+    "streetAddress": "123 Main Street, Suite 400",
+    "city": "San Francisco",
+    "state": "CA",
+    "zipCode": "94102",
+    "constructionYear": 1995,
+    "totalInsurableValue": 2500000.00,
+    "floodZone": "X",
+    "naicsCode": "541511",
+    "hasNoKnownLossLetter": true,
+    "hasWindstormMitigationReport": false,
+    "constructionType": "fire-resistive"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-23T07:07:00Z"
+  }
+}

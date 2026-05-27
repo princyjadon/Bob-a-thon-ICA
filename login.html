@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Commercial Lines Underwriting Triage</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <svg class="insurance-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Shield outline -->
+                    <path d="M100 20 L160 40 L160 100 Q160 140 100 180 Q40 140 40 100 L40 40 Z" 
+                          fill="#1e3a8a" stroke="#1e40af" stroke-width="3"/>
+                    
+                    <!-- Building icon inside shield -->
+                    <g transform="translate(70, 60)">
+                        <!-- Building structure -->
+                        <rect x="5" y="20" width="50" height="70" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                        
+                        <!-- Windows -->
+                        <rect x="12" y="28" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="28" y="28" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="44" y="28" width="10" height="10" fill="#3b82f6"/>
+                        
+                        <rect x="12" y="44" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="28" y="44" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="44" y="44" width="10" height="10" fill="#3b82f6"/>
+                        
+                        <rect x="12" y="60" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="28" y="60" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="44" y="60" width="10" height="10" fill="#3b82f6"/>
+                        
+                        <!-- Door -->
+                        <rect x="22" y="76" width="16" height="14" fill="#1e3a8a"/>
+                    </g>
+                    
+                    <!-- Checkmark overlay -->
+                    <path d="M75 110 L90 125 L125 85" 
+                          fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>Property & Casualty Insurance</h1>
+                <p class="subtitle">Commercial Lines Underwriting Triage System</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="userType">User Type</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select user type</option>
+                        <option value="broker">Broker</option>
+                        <option value="underwriter">Underwriter</option>
+                    </select>
+                    <span class="error-message" id="userTypeError"></span>
+                </div>
+
+                <div id="loginError" class="error-banner hidden"></div>
+
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+
+            <div class="test-users-info">
+                <details>
+                    <summary>Test User Credentials</summary>
+                    <div class="test-users-content">
+                        <div class="user-type-section">
+                            <h4>Brokers</h4>
+                            <ul>
+                                <li><strong>broker1</strong> / password123</li>
+                                <li><strong>broker2</strong> / password123</li>
+                                <li><strong>jsmith</strong> / broker2024</li>
+                            </ul>
+                        </div>
+                        <div class="user-type-section">
+                            <h4>Underwriters</h4>
+                            <ul>
+                                <li><strong>underwriter1</strong> / password123</li>
+                                <li><strong>underwriter2</strong> / password123</li>
+                                <li><strong>mjohnson</strong> / underwriter2024</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_auto_001",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 2500000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_001",
+    "brokerName": "Premium Insurance Brokers LLC",
+    "licenseNumber": "NY-LIC-123456",
+    "agencyName": "Premium Insurance Agency",
+    "contactEmail": "agent@premiuminsurance.com",
+    "contactPhone": "+1-212-555-0100",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_001",
+    "businessName": "Tech Solutions Inc.",
+    "streetAddress": "123 Main Street, Suite 400",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "constructionYear": 1995,
+    "totalInsurableValue": 2500000.00,
+    "floodZone": "X",
+    "naicsCode": "541511",
+    "hasNoKnownLossLetter": true,
+    "hasWindstormMitigationReport": true,
+    "constructionType": "fire-resistive"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}

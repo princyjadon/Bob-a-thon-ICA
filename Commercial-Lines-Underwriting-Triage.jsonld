@@ -1,0 +1,222 @@
+{
+  "@context": {
+    "id": "@id",
+    "to": {
+      "@id": "cpi:to",
+      "@type": "@id"
+    },
+    "cpi": "https://schema.insurance.example/underwriting#",
+    "from": {
+      "@id": "cpi:from",
+      "@type": "@id"
+    },
+    "name": "schema:name",
+    "type": "@type",
+    "State": "cpi:State",
+    "Entity": "cpi:Entity",
+    "schema": "http://schema.org/",
+    "hasState": {
+      "@id": "cpi:hasState",
+      "@type": "@id"
+    },
+    "humanRef": "cpi:humanRef",
+    "Operation": "cpi:Operation",
+    "invariant": "cpi:invariant",
+    "relatesTo": {
+      "@id": "cpi:relatesTo",
+      "@type": "@id"
+    },
+    "attributes": "cpi:attributes",
+    "emitsEvent": {
+      "@id": "cpi:emitsEvent",
+      "@type": "@id"
+    },
+    "description": "schema:description",
+    "identityKey": "cpi:identityKey",
+    "initialState": {
+      "@id": "cpi:initialState",
+      "@type": "@id"
+    },
+    "precondition": "cpi:precondition",
+    "postcondition": "cpi:postcondition",
+    "terminalStates": {
+      "@id": "cpi:terminalStates",
+      "@type": "@id"
+    },
+    "un": "https://schema.insurance.example/underwriting#"
+  },
+  "@graph": [
+    {
+      "id": "cpi:Submission",
+      "name": "Submission",
+      "type": "Entity",
+      "hasState": [
+        "cpi:SubmissionUnassigned",
+        "cpi:SubmissionAutoApproved",
+        "cpi:SubmissionReferral",
+        "cpi:SubmissionRejected"
+      ],
+      "humanRef": "submissionId",
+      "invariant": [
+        "submissionId must be globally unique",
+        "A submission must specify exactly one Broker and one InsuredProperty"
+      ],
+      "relatesTo": [
+        "cpi:Broker",
+        "cpi:InsuredProperty",
+        "cpi:RiskFlag"
+      ],
+      "attributes": {
+        "status": "UNASSIGNED|AUTO-APPROVED|REFERRAL|REJECTED",
+        "submissionId": "string",
+        "submissionDate": "dateTime"
+      },
+      "emitsEvent": [
+        "cpi:SubmissionAutoApproved",
+        "cpi:SubmissionReferral"
+      ],
+      "description": "A formal commercial property risk application submitted by a broker for triage evaluation",
+      "identityKey": "submissionId: UUID",
+      "initialState": "cpi:SubmissionUnassigned",
+      "terminalStates": [
+        "cpi:SubmissionAutoApproved",
+        "cpi:SubmissionRejected"
+      ]
+    },
+    {
+      "id": "cpi:Broker",
+      "name": "Broker",
+      "type": "Entity",
+      "humanRef": "brokerName",
+      "invariant": [
+        "licenseNumber must be a validated, active legal identifier",
+        "contactEmail must be a well-formed email address"
+      ],
+      "relatesTo": [
+        "cpi:Submission"
+      ],
+      "attributes": {
+        "brokerId": "string",
+        "brokerName": "string",
+        "contactEmail": "string",
+        "licenseNumber": "string"
+      },
+      "description": "The licensed professional or agency acting as the intermediary submitting the risk",
+      "identityKey": "brokerId: UUID"
+    },
+    {
+      "id": "cpi:InsuredProperty",
+      "name": "InsuredProperty",
+      "type": "Entity",
+      "humanRef": "streetAddress",
+      "invariant": [
+        "totalInsurableValue must be a positive non-zero value",
+        "constructionYear cannot be a future date"
+      ],
+      "relatesTo": [
+        "cpi:Submission"
+      ],
+      "attributes": {
+        "city": "string",
+        "state": "string",
+        "zipCode": "string",
+        "floodZone": "string",
+        "naicsCode": "string",
+        "propertyId": "string",
+        "streetAddress": "string",
+        "constructionYear": "integer",
+        "totalInsurableValue": "decimal",
+        "hasNoKnownLossLetter": "boolean",
+        "hasWindstormMitigationReport": "boolean"
+      },
+      "description": "The real estate asset and structural risk profile requiring coverage",
+      "identityKey": "propertyId: UUID"
+    },
+    {
+      "id": "cpi:RiskFlag",
+      "name": "RiskFlag",
+      "type": "Entity",
+      "humanRef": "flagType",
+      "invariant": [
+        "triggersReferral must be true if severity is HIGH"
+      ],
+      "relatesTo": [
+        "cpi:Submission"
+      ],
+      "attributes": {
+        "flagId": "string",
+        "flagType": "CAPACITY_BREACH|FLOOD_HAZARD|COMPLIANCE_GAP",
+        "severity": "LOW|MEDIUM|HIGH",
+        "description": "string",
+        "triggeredBy": "string",
+        "triggersReferral": "boolean",
+        "violatesThreshold": "boolean",
+        "hasMissingDocument": "boolean"
+      },
+      "description": "An automated exception or threshold breach detected within the property attributes",
+      "identityKey": "flagId: UUID"
+    },
+    {
+      "id": "cpi:SubmissionUnassigned",
+      "type": "State",
+      "name": "SubmissionUnassigned",
+      "description": "The initial ingestion state of a submission prior to running backend threshold engines"
+    },
+    {
+      "id": "cpi:SubmissionAutoApproved",
+      "type": "State",
+      "name": "SubmissionAutoApproved",
+      "description": "Clean case path. Risk data falls completely inside low-hazard guidelines without triggering flags"
+    },
+    {
+      "id": "cpi:SubmissionReferral",
+      "type": "State",
+      "name": "SubmissionReferral",
+      "description": "Referral state path. The risk profiles contain high-capacity values, missing documents, or bad zoning"
+    },
+    {
+      "id": "cpi:SubmissionRejected",
+      "type": "State",
+      "name": "SubmissionRejected",
+      "description": "A definitive out-of-appetite state where properties do not fulfill base policy requirements"
+    },
+    {
+      "id": "cpi:SubmittedBy",
+      "type": "Operation",
+      "name": "SubmittedBy",
+      "description": "Maps a submission instance to its originating production broker",
+      "precondition": [
+        "Submission must be initialized",
+        "Broker must hold an active state appointment"
+      ],
+      "postcondition": [
+        "Submission is tied to broker accountability files"
+      ]
+    },
+    {
+      "id": "cpi:ConcernsProperty",
+      "type": "Operation",
+      "name": "ConcernsProperty",
+      "description": "Binds a submission envelope to the asset requiring structural underwriting assessment",
+      "precondition": [
+        "Submission must exist",
+        "Property physical geographic data must be validated"
+      ],
+      "postcondition": [
+        "Property values are targeted for risk metric evaluation calculations"
+      ]
+    },
+    {
+      "id": "cpi:HasRiskFlags",
+      "type": "Operation",
+      "name": "HasRiskFlags",
+      "description": "Appends automated exception objects onto a specific policy submission profile",
+      "precondition": [
+        "Submission core thresholds or rules criteria have been breached"
+      ],
+      "postcondition": [
+        "Submission state is flagged as an active referral profile exception"
+      ]
+    }
+  ]
+}

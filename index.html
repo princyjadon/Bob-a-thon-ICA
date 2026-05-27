@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="required-role" content="broker">
+    <title>Commercial Lines Underwriting Triage - Broker Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Commercial Lines Underwriting Triage</h1>
+            <p class="subtitle">Enter property information for underwriting assessment</p>
+        </header>
+
+        <form id="triageForm" class="triage-form">
+            <div class="form-group required">
+                <label for="businessName">
+                    Business Name
+                    <span class="required-indicator">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="businessName" 
+                    name="businessName" 
+                    required
+                    placeholder="Enter business name"
+                    autocomplete="organization"
+                >
+                <span class="error-message" id="businessNameError"></span>
+            </div>
+
+            <div class="form-group required">
+                <label for="address">
+                    Address
+                    <span class="required-indicator">*</span>
+                </label>
+                <textarea 
+                    id="address" 
+                    name="address" 
+                    required
+                    placeholder="Enter complete business address"
+                    rows="3"
+                    autocomplete="street-address"
+                ></textarea>
+                <span class="error-message" id="addressError"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="tiv">
+                        Total Insured Value (TIV)
+                        <span class="required-indicator">*</span>
+                    </label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">$</span>
+                        <input 
+                            type="text" 
+                            id="tiv" 
+                            name="tiv" 
+                            required
+                            placeholder="0.00"
+                            inputmode="decimal"
+                        >
+                    </div>
+                    <span class="error-message" id="tivError"></span>
+                </div>
+
+                <div class="form-group required">
+                    <label for="naicsCode">
+                        NAICS Code
+                        <span class="required-indicator">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="naicsCode" 
+                        name="naicsCode" 
+                        required
+                        placeholder="e.g., 541511"
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                    >
+                    <span class="error-message" id="naicsCodeError"></span>
+                    <small class="help-text">6-digit industry classification code</small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yearBuilt">
+                        Year Built
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="yearBuilt"
+                        name="yearBuilt"
+                        placeholder="e.g., 1995"
+                        min="1800"
+                        max="2100"
+                    >
+                    <span class="error-message" id="yearBuiltError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="constructionType">
+                        Construction Type
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <select id="constructionType" name="constructionType">
+                        <option value="">Select construction type</option>
+                        <option value="frame">Frame</option>
+                        <option value="joisted-masonry">Joisted Masonry</option>
+                        <option value="non-combustible">Non-Combustible</option>
+                        <option value="masonry-non-combustible">Masonry Non-Combustible</option>
+                        <option value="modified-fire-resistive">Chemical Manufacturing</option>
+                        <option value="modified-fire-resistive">Retail Store</option>
+                        <option value="modified-fire-resistive">Mixed Manufacturing</option>
+                        <option value="modified-fire-resistive">Modified Fire Resistive</option>
+                        <option value="fire-resistive">Fire Resistive</option>
+                    </select>
+                    <span class="error-message" id="constructionTypeError"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="floodZone">
+                        Flood Zone
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <select id="floodZone" name="floodZone">
+                        <option value="">Select flood zone</option>
+                        <option value="A">Zone A - High Risk</option>
+                        <option value="AE">Zone AE - High Risk (with BFE)</option>
+                        <option value="AH">Zone AH - High Risk (ponding)</option>
+                        <option value="AO">Zone AO - High Risk (sheet flow)</option>
+                        <option value="V">Zone V - High Risk (coastal)</option>
+                        <option value="VE">Zone VE - High Risk (coastal with BFE)</option>
+                        <option value="X">Zone X - Moderate to Low Risk</option>
+                        <option value="B">Zone B - Moderate Risk</option>
+                        <option value="C">Zone C - Minimal Risk</option>
+                        <option value="D">Zone D - Undetermined Risk</option>
+                    </select>
+                    <span class="error-message" id="floodZoneError"></span>
+                    <small class="help-text">FEMA flood zone designation</small>
+                </div>
+
+                <div class="form-group">
+                    <!-- Empty div to maintain form-row layout -->
+                </div>
+            </div>
+
+            <div class="form-section-header">
+                <h3>Document Availability</h3>
+                <p class="section-description">Indicate if the following documents are available</p>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="hasNoKnownLossLetter">
+                        No Known Loss Letter
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <select id="hasNoKnownLossLetter" name="hasNoKnownLossLetter">
+                        <option value="">Select availability</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span class="error-message" id="hasNoKnownLossLetterError"></span>
+                    <small class="help-text">Letter confirming no prior insurance losses</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="hasWindstormMitigationReport">
+                        Windstorm Mitigation Report
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <select id="hasWindstormMitigationReport" name="hasWindstormMitigationReport">
+                        <option value="">Select availability</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span class="error-message" id="hasWindstormMitigationReportError"></span>
+                    <small class="help-text">Documentation of windstorm protection measures</small>
+                </div>
+            </div>
+
+            <div class="form-section-header">
+                <h3>Document Upload</h3>
+                <p class="section-description">Upload supporting documents for this submission</p>
+            </div>
+
+            <div class="file-upload-section">
+                <div class="form-group">
+                    <label for="documentUpload">
+                        Upload Documents
+                        <span class="optional-indicator">(Optional)</span>
+                    </label>
+                    <div class="file-upload-container">
+                        <input
+                            type="file"
+                            id="documentUpload"
+                            name="documentUpload"
+                            multiple
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xls,.xlsx"
+                            class="file-input"
+                        >
+                        <label for="documentUpload" class="file-upload-label">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            <span class="upload-text">Click to upload or drag and drop</span>
+                            <span class="upload-hint">PDF, DOC, DOCX, JPG, PNG, XLS, XLSX (Max 10MB per file)</span>
+                        </label>
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                    <span class="error-message" id="documentUploadError"></span>
+                    <small class="help-text">Accepted: Loss history, property photos, inspection reports, financial statements</small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-message hidden">
+            <div class="success-content">
+                <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <h3>Submission Successful!</h3>
+                <p>Your underwriting triage information has been recorded.</p>
+                <button class="btn btn-primary" onclick="resetSuccessMessage()">Submit Another</button>
+            </div>
+        </div>
+
+        <div id="submittedData" class="submitted-data hidden">
+            <h2>Submitted Information</h2>
+            <div id="dataDisplay"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

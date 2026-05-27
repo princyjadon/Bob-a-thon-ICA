@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_multiple_005",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 8500000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_005",
+    "brokerName": "High Risk Insurance Brokers",
+    "licenseNumber": "LA-LIC-987321",
+    "agencyName": "High Risk Insurance Agency",
+    "contactEmail": "underwriting@highriskinsurance.com",
+    "contactPhone": "+1-504-555-0500",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_005",
+    "businessName": "Mega Industrial Complex",
+    "streetAddress": "1000 Flood Plain Boulevard",
+    "city": "New Orleans",
+    "state": "LA",
+    "zipCode": "70112",
+    "constructionYear": 2035,
+    "totalInsurableValue": 8500000.00,
+    "floodZone": "VE",
+    "naicsCode": "311000",
+    "hasNoKnownLossLetter": false,
+    "hasWindstormMitigationReport": false,
+    "constructionType": "frame"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_invalid_003",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 1500000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_003",
+    "brokerName": "Future Properties Brokers",
+    "licenseNumber": "CA-LIC-456789",
+    "agencyName": "Future Properties Agency",
+    "contactEmail": "contact@futureproperties.com",
+    "contactPhone": "+1-415-555-0300",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_003",
+    "businessName": "Future Building Development",
+    "streetAddress": "999 Tomorrow Lane",
+    "city": "San Francisco",
+    "state": "CA",
+    "zipCode": "94105",
+    "constructionYear": 2030,
+    "totalInsurableValue": 1500000.00,
+    "floodZone": "X",
+    "naicsCode": "531120",
+    "hasNoKnownLossLetter": false,
+    "hasWindstormMitigationReport": false,
+    "constructionType": "frame"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}

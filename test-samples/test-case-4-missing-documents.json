@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_missing_004",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 3200000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_004",
+    "brokerName": "Coastal Insurance Partners",
+    "licenseNumber": "FL-LIC-321654",
+    "agencyName": "Coastal Insurance Agency",
+    "contactEmail": "info@coastalinsurance.com",
+    "contactPhone": "+1-305-555-0400",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_004",
+    "businessName": "Beachside Resort & Spa",
+    "streetAddress": "777 Ocean Drive",
+    "city": "Miami Beach",
+    "state": "FL",
+    "zipCode": "33139",
+    "constructionYear": 2005,
+    "totalInsurableValue": 3200000.00,
+    "floodZone": "AE",
+    "naicsCode": "721110",
+    "hasNoKnownLossLetter": false,
+    "hasWindstormMitigationReport": false,
+    "constructionType": "masonry"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}

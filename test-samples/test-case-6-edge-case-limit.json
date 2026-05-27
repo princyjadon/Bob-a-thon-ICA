@@ -1,0 +1,38 @@
+{
+  "submissionId": "sub_test_edge_006",
+  "submissionDate": "2026-05-24T06:00:00Z",
+  "effectiveDate": "2026-06-01T00:00:00Z",
+  "expirationDate": "2027-06-01T00:00:00Z",
+  "policyType": "PROPERTY",
+  "requestedCoverage": 5000000.00,
+  "status": "UNASSIGNED",
+  "broker": {
+    "brokerId": "brk_test_006",
+    "brokerName": "Precision Insurance Brokers",
+    "licenseNumber": "IL-LIC-654987",
+    "agencyName": "Precision Insurance Agency",
+    "contactEmail": "precision@precisioninsurance.com",
+    "contactPhone": "+1-312-555-0600",
+    "isActiveAppointment": true
+  },
+  "property": {
+    "propertyId": "prop_test_006",
+    "businessName": "Exactly Five Million Corp",
+    "streetAddress": "500 Limit Street",
+    "city": "Chicago",
+    "state": "IL",
+    "zipCode": "60601",
+    "constructionYear": 2020,
+    "totalInsurableValue": 5000000.00,
+    "floodZone": "X",
+    "naicsCode": "541512",
+    "hasNoKnownLossLetter": true,
+    "hasWindstormMitigationReport": true,
+    "constructionType": "fire-resistive"
+  },
+  "evaluationContext": {
+    "contextId": "ctx_df202d5c5d0d",
+    "ontologyName": "Commercial Lines Underwriting Triage",
+    "evaluationTimestamp": "2026-05-24T06:00:00Z"
+  }
+}
